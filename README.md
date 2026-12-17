@@ -87,4 +87,6 @@ See [docs/macos.md](docs/macos.md).
 
 ## License
 
-Not decided yet.
+[CC0 1.0 Universal](LICENSE): public domain. Use, change, adapt and redistribute the models, script and tools however you like, with no credit required.
+
+Not covered: the screenshots and previews show content from GTA San Andreas, which belongs to Rockstar Games / Take-Two Interactive. The vanilla game, MoonLoader, the ASI loader and SilentPatch have their own licenses and are not part of this repo.
