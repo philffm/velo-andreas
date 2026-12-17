@@ -7,6 +7,10 @@ Get on a bike to rent it, get off at a free dock to return it. Forget it, and yo
 
 ![Renting a bike in game: rental timer and cost in the HUD, an NPC cyclist with a cargo trike on the sidewalk](docs/screenshots/ingame-rental.jpg)
 
+![The mod running on a MacBook Air](docs/screenshots/macbook-air.jpg)
+
+[Watch the 30 s Short](docs/video/velo-andreas-short.mp4)
+
 > **Status: v2, early.** Works in my tests with GTA San Andreas 1.0 US on macOS (Wine, Apple Silicon).
 > Rider poses, bike heights and some station behaviour are not fully tuned yet. Bug reports are welcome.
 >
@@ -89,4 +93,4 @@ See [docs/macos.md](docs/macos.md).
 
 [CC0 1.0 Universal](LICENSE): public domain. Use, change, adapt and redistribute the models, script and tools however you like, with no credit required.
 
-Not covered: the screenshots and previews show content from GTA San Andreas, which belongs to Rockstar Games / Take-Two Interactive. The vanilla game, MoonLoader, the ASI loader and SilentPatch have their own licenses and are not part of this repo.
+Not covered: the screenshots, photo, video and previews show content from GTA San Andreas, which belongs to Rockstar Games / Take-Two Interactive. The vanilla game, MoonLoader, the ASI loader and SilentPatch have their own licenses and are not part of this repo.

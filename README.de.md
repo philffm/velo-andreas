@@ -21,4 +21,4 @@ Installation, Steuerung und Einstellungen stehen in der [englischen README](READ
 - **Fahrradstadt-Modus:** NPC-Radfahrer und weniger Autos (`CITY_MODE = false` schaltet ihn ab).
 - **Sprache:** Standard ist Englisch. Für Deutsch in `<GTA SA>/moonloader/config/velo_andreas.ini` den Eintrag `language=de` setzen.
 - Mac-Anleitung: [docs/macos.md](docs/macos.md)
-- **Lizenz:** [CC0 1.0](LICENSE), also gemeinfrei. Ändern, anpassen und weitergeben ist frei, ohne Namensnennung. Ausgenommen sind Screenshots und Previews, die Inhalte aus GTA San Andreas (Rockstar Games / Take-Two) zeigen.
+- **Lizenz:** [CC0 1.0](LICENSE), also gemeinfrei. Ändern, anpassen und weitergeben ist frei, ohne Namensnennung. Ausgenommen sind Screenshots, Foto, Video und Previews, die Inhalte aus GTA San Andreas (Rockstar Games / Take-Two) zeigen.
