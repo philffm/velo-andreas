@@ -1,6 +1,7 @@
 # Velo Andreas
 
-**Lastenräder, Leihräder und Bikesharing mit Docks für GTA San Andreas.**
+**Machen wir San Andreas lebenswert: weniger Autos, mehr Fahrräder.**
+Lastenräder, Leihräder und Bikesharing mit Docks für GTA San Andreas.
 Aufsteigen leiht das Rad aus, Absteigen an einem freien Dock gibt es zurück. Wer es vergisst, zahlt Strafe.
 
 [English version](README.md)

@@ -1,6 +1,7 @@
 # Velo Andreas
 
-**Cargo bikes, rental bikes and docked bike sharing for GTA San Andreas.**
+**Let's make San Andreas livable: fewer cars, more bikes.**
+Cargo bikes, rental bikes and docked bike sharing for GTA San Andreas.
 Get on a bike to rent it, get off at a free dock to return it. Forget it, and you pay a fine.
 
 [Deutsche Version](README.de.md)
@@ -75,6 +76,10 @@ language=de
 ```
 
 More languages: add a table to `STRINGS` in `scripts/velo_andreas.lua` (copy the `en` block) and open a pull request.
+
+## Help make San Andreas livable
+
+Where should the next station go? Move or add stations in game (F8/F9), then open an issue or pull request with the line from `moonloader/config/leihrad_stationen.txt`. Translations are welcome too (see Languages).
 
 ## Known limitations
 
