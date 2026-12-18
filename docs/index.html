@@ -19,6 +19,22 @@ img{display:block;max-width:100%}
 pre{margin:0;overflow-x:auto}
 body{background:#1c1035}a{color:inherit}a:hover{opacity:.8}.btn:hover{transform:translate(2px,2px);opacity:1}
 </style>
+<style>
+.cf:focus-visible{outline:none}
+.cf:focus-visible .on{outline:4px solid #ffb35c;outline-offset:4px}
+.cf-stage{display:grid;justify-items:center;perspective:1500px;touch-action:pan-y;user-select:none;padding:8px 0 32px}
+.cf-stage>article{grid-area:1/1;width:min(640px,100%);transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s,filter .4s}
+.cf-stage>article:not(.on){cursor:pointer;filter:brightness(.55)}
+.cf-views{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;visibility:hidden}
+.on .cf-views{visibility:visible}
+.cf button{font:700 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid #1c1035;background:#fff;color:#1c1035;cursor:pointer}
+.cf button[aria-pressed="true"]{background:#1c1035;color:#fff}
+.cf-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cf .cf-nav button{border-color:#ffd9a8;background:transparent;color:#ffd9a8}
+.cf .cf-nav button[aria-pressed="true"]{background:#ffb35c;border-color:#ffb35c;color:#1c1035}
+#bikes{overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 45%,#5b1f5c,#1c1035 75%)}
+@media (prefers-reduced-motion:reduce){.cf-stage>article{transition:none}}
+</style>
 </head>
 <body>
 <div style="font-family:Inter,system-ui,sans-serif;background:#1c1035;color:#fff">
@@ -62,5 +78,78 @@ python3 tools/img_patch.py "&lt;GTA SA&gt;/models/gta3.img" reset</pre></div></d
 <div style="max-width:1160px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:10px;padding-bottom:56px"><h3 style="font-size:22px;font-weight:900">Status: v2, early</h3><p style="font-size:16px;line-height:1.7">Works in the author’s tests with 1.0 US on macOS (Wine, Apple Silicon). Rider poses, bike heights and some station behaviour are not fully tuned. Rider seat and hand positions are estimated. Boxy cargo bike: tiny texture file, no collision inside the cabin. No bike symbols painted on the roads. The rental state is not saved in your savegame. Starter station coordinates are rough guesses.</p></div></section>
 <footer style="border-top:3px solid #5b1f5c"><div style="max-width:1160px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:8px;padding-top:28px;padding-bottom:40px;font-size:14px;line-height:1.6;color:#ffd9a8"><p>Models, script and tools: <a href="https://github.com/philffm/velo-andreas/blob/main/LICENSE">CC0 1.0</a>. Screenshots, photo, video and previews show GTA San Andreas content owned by Rockstar Games / Take-Two and are not covered.</p><p>Fan-made mod. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. No game files or third-party mod tools included.</p></div></footer>
 </div>
+<script>
+(function () {
+  var grid = document.querySelector('#bikes article').parentNode;
+  var cards = [].slice.call(grid.children);
+  var views = [
+    [['Side','longjohn-side'],['Front','longjohn-front']],
+    [['Side','trike-side'],['Front','trike-front']],
+    [['Left','rental-left'],['Front','rental-front'],['Right','rental-right']],
+    [['Side','boxy-side'],['Front','boxy-front'],['Back','boxy-back']]
+  ];
+  function button(label, fn) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.addEventListener('click', fn);
+    return b;
+  }
+  var root = document.createElement('div');
+  root.className = 'cf'; root.tabIndex = 0;
+  root.setAttribute('role', 'group');
+  root.setAttribute('aria-label', 'Choose a bike, use the left and right arrow keys');
+  grid.parentNode.insertBefore(root, grid);
+  grid.removeAttribute('style'); grid.className = 'cf-stage';
+  var nav = document.createElement('div'); nav.className = 'cf-nav';
+  root.appendChild(grid); root.appendChild(nav);
+  var active = 1, startX = null, swiped = false;
+
+  function show(i) {
+    active = (i + cards.length) % cards.length;
+    var step = Math.min(grid.clientWidth, 640) * 0.56;
+    cards.forEach(function (card, n) {
+      var d = (n - active + cards.length + 1) % cards.length - 1, a = Math.abs(d), side = Math.sign(d);
+      card.style.transform = 'translateX(' + (side * (step + (a - 1) * step * 0.35) * (a ? 1 : 0)) +
+        'px) translateZ(' + (-a * 220) + 'px) rotateY(' + (-side * 42) + 'deg)';
+      card.style.zIndex = 10 - a;
+      card.style.opacity = a > 2 ? 0 : 1;
+      card.style.pointerEvents = a > 2 ? 'none' : '';
+      card.classList.toggle('on', !d);
+      nav.children[n].setAttribute('aria-pressed', String(!d));
+    });
+  }
+
+  cards.forEach(function (card, n) {
+    var img = card.querySelector('img'), row = document.createElement('div');
+    img.draggable = false;
+    row.className = 'cf-views';
+    views[n].forEach(function (view, v) {
+      var b = button(view[0], function () {
+        if (n !== active) return;
+        img.src = 'previews/' + view[1] + '.png';
+        [].forEach.call(row.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+      b.setAttribute('aria-pressed', String(v === 0));
+      row.appendChild(b);
+      new Image().src = 'previews/' + view[1] + '.png';
+    });
+    card.lastElementChild.appendChild(row);
+    card.addEventListener('click', function () { if (!swiped && n !== active) show(n); });
+    nav.appendChild(button(card.querySelector('h3').textContent, function () { show(n); }));
+  });
+
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { show(active - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(active + 1); e.preventDefault(); }
+  });
+  grid.addEventListener('pointerdown', function (e) { startX = e.clientX; swiped = false; });
+  grid.addEventListener('pointerup', function (e) {
+    if (startX !== null && Math.abs(e.clientX - startX) > 40) { swiped = true; show(active + (e.clientX < startX ? 1 : -1)); }
+    startX = null;
+  });
+  grid.addEventListener('pointercancel', function () { startX = null; });
+  addEventListener('resize', function () { show(active); });
+  show(active);
+})();
+</script>
 </body>
 </html>
